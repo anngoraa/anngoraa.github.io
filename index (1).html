@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c2024">
+<title>Guild Days · Игровое портфолио</title>
+<meta name="description" content="Тайм-менеджмент в средневековой гильдии. Собирайте заказы, улучшайте лавку и отправляйте героев в поход. Играйте прямо в браузере.">
+<link rel="icon" href="art/icon.png">
+<link rel="preload" href="art/title.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="field" aria-hidden="true"></div>
+<main>
+<section>
+<div class="kicker"><i>✦</i> Тайм-менеджмент <i>✦</i></div>
+<h1>Guild Days</h1>
+<p class="intro">Герои гильдии отправляются в поход. Готовьте фонари, наполняйте бурдюки и&nbsp;собирайте заказы, пока у&nbsp;героев не&nbsp;закончилось терпение.</p>
+<div class="actions">
+<a href="play/" class="play"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M3 3.9Q3 .5 6 2.3L18 9.5Q20 11 18 12.5L6 19.7Q3 21.5 3 18Z"/></svg>Играть в браузере</a>
+<button id="about">О проекте <span><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14 14 2M4 2h10v10"/></svg></span></button>
+</div>
+<div class="facts">11 уровней <b>✦</b> 4 улучшения <b>✦</b> Godot</div>
+</section>
+<div class="stage">
+<div class="rose" aria-hidden="true"></div>
+<a class="screen" href="play/" aria-label="Начать игру Guild Days"><img src="art/game.webp" alt="Восьмой уровень. Четыре героя ждут у стойки со снаряжением." width="657" height="1422"></a>
+<img class="prop compass" src="art/compass.webp" alt="">
+<img class="prop lamp" src="art/lamp.webp" alt="">
+<i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i><i class="spark s4">✦</i>
+</div>
+</main>
+<dialog aria-labelledby="heading">
+<button class="close" aria-label="Закрыть" autofocus>×</button>
+<div class="kicker">Игровое портфолио</div>
+<h2 id="heading">О проекте</h2>
+<p>Guild Days рассчитана на короткие игровые сессии. За одну смену в гильдию заходят 87 героев. Моя задача была сохранить уютную атмосферу лавки, даже когда у стойки собирается очередь.</p>
+<h3>Как игрок осваивается</h3>
+<p>Сначала герои приходят по одному. Стрелка показывает действия для первых трёх заказов, а четвёртый игрок выполняет самостоятельно.</p>
+<h3>Откуда берётся сложность</h3>
+<p>Фонарь собирается за 5 секунд, бурдюк наполняется за 8. За это время можно выдать компас другому герою. С ростом очереди всё важнее решать, какой заказ начать первым.</p>
+<h3>Зачем нужны улучшения</h3>
+<p>Второй мешок позволяет собирать два заказа параллельно. Когда герои начинают просить по два фонаря, становится понятно, на что потратить следующие монеты.</p>
+<footer>Godot 4.8 · GDScript <a href="licenses.txt" target="_blank" rel="noopener">Лицензии</a></footer>
+</dialog>
+<script>
+const dialog=document.querySelector('dialog');
+document.querySelector('#about').onclick=()=>dialog.showModal();
+document.querySelector('.close').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+if(location.protocol==='file:')document.querySelectorAll('a[href="play/"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector('.facts').textContent='Для игры откройте сайт через GitHub Pages или локальный сервер.'});
+</script>
+</body></html>
